@@ -1,0 +1,182 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #FFFBF5;
+  --foreground: #2D2D2D;
+  --card: #ffffff;
+  --card-foreground: #2D2D2D;
+  --popover: #ffffff;
+  --popover-foreground: #2D2D2D;
+  --primary: #E63946;
+  --primary-foreground: #ffffff;
+  --secondary: #FFD166;
+  --secondary-foreground: #2D2D2D;
+  --muted: #FFF5E6;
+  --muted-foreground: #6B6B6B;
+  --accent: #FFD166;
+  --accent-foreground: #2D2D2D;
+  --destructive: #EF4444;
+  --destructive-foreground: #ffffff;
+  --border: #F0E6D8;
+  --input: #F0E6D8;
+  --ring: #E63946;
+  --chart-1: #E63946;
+  --chart-2: #FFD166;
+  --chart-3: #06D6A0;
+  --chart-4: #118AB2;
+  --chart-5: #073B4C;
+  --radius: 1rem;
+  --ketchup: #E63946;
+  --mustard: #FFD166;
+  --lettuce: #06D6A0;
+}
+
+.dark {
+  --background: #1A1A1A;
+  --foreground: #FFFBF5;
+  --card: #2D2D2D;
+  --card-foreground: #FFFBF5;
+  --popover: #2D2D2D;
+  --popover-foreground: #FFFBF5;
+  --primary: #FF6B6B;
+  --primary-foreground: #1A1A1A;
+  --secondary: #FFD166;
+  --secondary-foreground: #1A1A1A;
+  --muted: #3D3D3D;
+  --muted-foreground: #A0A0A0;
+  --accent: #FFD166;
+  --accent-foreground: #1A1A1A;
+  --destructive: #EF4444;
+  --destructive-foreground: #ffffff;
+  --border: #3D3D3D;
+  --input: #3D3D3D;
+  --ring: #FF6B6B;
+  --chart-1: #FF6B6B;
+  --chart-2: #FFD166;
+  --chart-3: #06D6A0;
+  --chart-4: #118AB2;
+  --chart-5: #073B4C;
+  --ketchup: #FF6B6B;
+  --mustard: #FFD166;
+  --lettuce: #06D6A0;
+}
+
+@theme inline {
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fredoka), ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-ketchup: var(--ketchup);
+  --color-mustard: var(--mustard);
+  --color-lettuce: var(--lettuce);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+  .animate-bounce-slow {
+    animation: bounceSlow 2s infinite;
+  }
+  .animate-wiggle {
+    animation: wiggle 1s ease-in-out infinite;
+  }
+  .hover-pop {
+    transition: transform 0.3s ease;
+  }
+  .hover-pop:hover {
+    transform: scale(1.05);
+  }
+  .fun-shadow {
+    box-shadow: 0 8px 0 rgba(0, 0, 0, 0.1);
+  }
+  .fun-shadow:hover {
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.1);
+    transform: translateY(4px);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bounceSlow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes wiggle {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
